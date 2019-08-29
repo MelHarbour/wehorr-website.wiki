@@ -8,11 +8,12 @@ There is a single Origin defined, pointing at `web.wehorr.org`. This represents 
 
 # Behaviors
 
-We need three Behaviors defined, with preference in order:
+We need four Behaviors defined, with preference in order:
 
 0. `wp-admin/*` defined with Query String Forwarding all and and Caching based on all. It should allow all HTTP methods and forward all Cookies.
 1. `wp.login.php` as for the previous entry.
-2. `Default (*)` with only `GET`, `HEAD` and `OPTIONS` allowed, Query String Forwarding all and some whitelisted cookies:
+2. `/wp-json/*` defined as above, but with Whitelisted Headers for Host, Options and Referer.
+3. `Default (*)` with only `GET`, `HEAD` and `OPTIONS` allowed, Query String Forwarding all and some whitelisted cookies:
 
 ```
 PHPSESSID
